@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipes');
+  return recipes.map((recipe) => ({
+    params: { id: recipe.id },
+    props: { recipe },
+  }));
+}
+
+const { recipe } = Astro.props;
+const { recipe_name, description, prep_time, cook_time, ingredients, steps, notes } = recipe.data;
+
+function formatIngredient(item: any) {
+  if (typeof item === 'string') return item;
+  const amountObj = item.amounts?.[0] || item;
+  const qty = [amountObj.amount, amountObj.unit].filter(Boolean).join(' ');
+  return [qty, item.name].filter(Boolean).join(' ');
+}
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{recipe_name}</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+      .back { display: inline-block; margin-bottom: 1rem; color: #0055aa; text-decoration: none; }
+      .meta { color: #555; font-size: 0.95rem; margin-bottom: 1.5rem; }
+      h2 { margin-top: 2rem; border-bottom: 1px solid #eee; padding-bottom: 0.25rem; }
+      li { margin-bottom: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="/">← All Recipes</a>
+    <h1>{recipe_name}</h1>
+    {description && <p>{description}</p>}
+    <div class="meta">
+      {prep_time && <span><strong>Prep:</strong> {prep_time}</span>}
+      {prep_time && cook_time && <span> · </span>}
+      {cook_time && <span><strong>Cook:</strong> {cook_time}</span>}
+    </div>
+
+    <h2>Ingredients</h2>
+    <ul>
+      {ingredients.map((item: any) => <li>{formatIngredient(item)}</li>)}
+    </ul>
+
+    <h2>Steps</h2>
+    <ol>
+      {steps.map((s: any) => <li>{typeof s === 'string' ? s : s.step}</li>)}
+    </ol>
+
+    {notes && notes.length > 0 && (
+      <>
+        <h2>Notes</h2>
+        <ul>
+          {notes.map((note: string) => <li>{note}</li>)}
+        </ul>
+      </>
+    )}
+  </body>
+</html>
