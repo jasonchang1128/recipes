@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { recipe } = Astro.props;
-const { recipe_name, description, prep_time, cook_time, ingredients, steps, notes } = recipe.data;
+const { recipe_name, description, image, prep_time, cook_time, ingredients, steps, notes } = recipe.data;
 
 function formatIngredient(item: any) {
   if (typeof item === 'string') return item;
@@ -28,8 +28,10 @@ function formatIngredient(item: any) {
       body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
       .back { display: inline-block; margin-bottom: 1rem; color: #0055aa; text-decoration: none; }
       .meta { color: #555; font-size: 0.95rem; margin-bottom: 1.5rem; }
+      .hero-img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; margin: 1rem 0 1.5rem; }
+      .step-img { display: block; width: 100%; max-width: 480px; border-radius: 6px; margin-top: 0.5rem; }
       h2 { margin-top: 2rem; border-bottom: 1px solid #eee; padding-bottom: 0.25rem; }
-      li { margin-bottom: 0.5rem; }
+      li { margin-bottom: 0.75rem; }
     </style>
   </head>
   <body>
@@ -42,6 +44,8 @@ function formatIngredient(item: any) {
       {cook_time && <span><strong>Cook:</strong> {cook_time}</span>}
     </div>
 
+    {image && <img class="hero-img" src={image} alt={recipe_name} />}
+
     <h2>Ingredients</h2>
     <ul>
       {ingredients.map((item: any) => <li>{formatIngredient(item)}</li>)}
@@ -49,7 +53,14 @@ function formatIngredient(item: any) {
 
     <h2>Steps</h2>
     <ol>
-      {steps.map((s: any) => <li>{typeof s === 'string' ? s : s.step}</li>)}
+      {steps.map((s: any, index: number) => (
+        <li>
+          <div>{typeof s === 'string' ? s : s.step}</div>
+          {typeof s !== 'string' && s.image && (
+            <img class="step-img" src={s.image} alt={`Step ${index + 1}`} loading="lazy" />
+          )}
+        </li>
+      ))}
     </ol>
 
     {notes && notes.length > 0 && (
