@@ -1,0 +1,36 @@
+recipe_name: Smoked Boneless Chicken Thighs
+description: Juicy, smoky chicken thighs with a simple dry rub.
+prep_time: 10 mins
+cook_time: 45 mins
+tags:
+  - smoker
+  - chicken
+  - dinner
+ingredients:
+  - name: Boneless skinless chicken thighs
+    amounts:
+      - amount: 2
+        unit: lb
+  - name: Kosher salt
+    amounts:
+      - amount: 1.5
+        unit: tsp
+  - name: Black pepper
+    amounts:
+      - amount: 1
+        unit: tsp
+  - name: Garlic powder
+    amounts:
+      - amount: 1
+        unit: tsp
+  - name: Smoked paprika
+    amounts:
+      - amount: 1
+        unit: tsp
+steps:
+  - step: Preheat your smoker to 275°F.
+  - step: Pat the chicken thighs dry and season evenly on both sides with salt, pepper, garlic powder, and smoked paprika.
+  - step: Smoke until the internal temperature reaches 175°F–185°F, about 45 minutes.
+  - step: Rest for 5 minutes before serving.
+notes:
+  - Taking thighs to 180°F breaks down more connective tissue and makes them more tender than pulling at 165°F.
